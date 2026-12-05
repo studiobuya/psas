@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#245c50" />
+  <title>PSAS XII — Pilih Mata Pelajaran</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: #25322f;
+      background: #f4f2ec;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --green: #245c50;
+      --green-dark: #183f37;
+      --paper: #fffefa;
+      --line: #e5e1d7;
+      --muted: #6d7772;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse at 10% 12%, rgba(196, 137, 95, 0.1), transparent 32%),
+        #f4f2ec;
+    }
+
+    header {
+      color: #fffefa;
+      background:
+        radial-gradient(ellipse at 92% 10%, rgba(196, 137, 95, 0.28), transparent 34%),
+        linear-gradient(118deg, #173e36 0%, #245c50 72%, #326b5d 100%);
+      box-shadow: 0 12px 30px rgba(27, 55, 47, 0.13);
+    }
+
+    .header-inner,
+    main,
+    footer {
+      width: min(100% - 32px, 960px);
+      margin-inline: auto;
+    }
+
+    .header-inner {
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px;
+    }
+
+    .eyebrow {
+      margin: 0 0 5px;
+      color: #d3e2d9;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .year {
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #f9f7f0;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    main {
+      flex: 1;
+      padding-block: clamp(42px, 9vh, 84px) 56px;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .intro-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border: 1px solid #d7e4dc;
+      border-radius: 999px;
+      background: #eaf1ec;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .intro h1 {
+      margin: 16px 0 10px;
+      color: #25322f;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+    }
+
+    .intro p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 800px;
+      margin-inline: auto;
+    }
+
+    .subject-card {
+      min-height: 245px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: clamp(20px, 4vw, 30px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 5px 18px rgba(54, 51, 41, 0.045);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      border-color: #c9d9cf;
+      box-shadow: 0 14px 30px rgba(54, 51, 41, 0.1);
+    }
+
+    .subject-card:focus-visible {
+      outline: 3px solid rgba(36, 92, 80, 0.38);
+      outline-offset: 4px;
+    }
+
+    .subject-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      border-radius: 15px;
+      background: #eaf1ec;
+      color: var(--green);
+    }
+
+    .subject-icon svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .subject-card.geo .subject-icon {
+      background: #f7f0e2;
+      color: #9a603d;
+    }
+
+    .subject-label {
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .subject-card h2 {
+      margin: 0;
+      font-size: 21px;
+      letter-spacing: -0.025em;
+    }
+
+    .subject-description {
+      margin: 8px 0 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .open-link svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 160ms ease;
+    }
+
+    .subject-card:hover .open-link svg {
+      transform: translateX(3px);
+    }
+
+    .note {
+      margin: 22px auto 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer {
+      padding-block: 18px 24px;
+      color: #7a817c;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        min-height: 88px;
+      }
+
+      .year {
+        padding: 7px 9px;
+        font-size: 10px;
+      }
+
+      .subject-grid {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+      }
+
+      .subject-card {
+        min-height: 220px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a9 9 0 1 0 9 9" />
+            <path d="M12 3c2.4 2.4 3.6 5.4 3.6 9S14.4 18.6 12 21c-2.4-2.4-3.6-5.4-3.6-9S9.6 5.4 12 3Z" />
+            <path d="M4 8h13M3 13h18" />
+            <path d="m16 4 2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <p class="eyebrow">Persiapan ujian kelas XII</p>
+          <p class="brand-name">PSAS 2026/2027</p>
+        </div>
+      </div>
+      <div class="year">SMA Negeri 1 Sidayu</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <span class="intro-tag">✦ Pilih materi belajar</span>
+      <h1 id="page-title">Mau belajar apa hari ini?</h1>
+      <p>Pilih mata pelajaran untuk membuka materi, latihan, dan persiapan PSAS.</p>
+    </section>
+
+    <nav class="subject-grid" aria-label="Pilih mata pelajaran">
+      <a class="subject-card" href="./id/index.html">
+        <span class="subject-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" />
+            <path d="M4 5.5v16M8 7h8M8 11h8M8 15h5" />
+          </svg>
+        </span>
+        <p class="subject-label">Mata Pelajaran</p>
+        <h2>Bahasa Indonesia</h2>
+        <p class="subject-description">Ringkasan materi, glosarium, flashcard, prediksi soal, dan kuis.</p>
+        <span class="open-link">
+          Mulai belajar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
+
+      <a class="subject-card geo" href="./geo/index.html">
+        <span class="subject-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.5 9h17M3.5 15h17M12 3c2.2 2.4 3.3 5.4 3.3 9s-1.1 6.6-3.3 9c-2.2-2.4-3.3-5.4-3.3-9S9.8 5.4 12 3Z" />
+          </svg>
+        </span>
+        <p class="subject-label">Mata Pelajaran</p>
+        <h2>Geografi</h2>
+        <p class="subject-description">Materi wilayah, kalkulator interaktif, kisi-kisi, flashcard, dan kuis.</p>
+        <span class="open-link">
+          Mulai belajar
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
+    </nav>
+
+    <p class="note">Setiap mata pelajaran tetap memiliki halaman belajar tersendiri.</p>
+  </main>
+
+  <footer>PSAS XII &bull; Tahun Pelajaran 2026/2027</footer>
+</body>
+</html>
